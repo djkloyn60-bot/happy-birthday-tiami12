@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>С 16-летием, Тиами! 🎂</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 72 72%22><text y=%22.9em%22 font-size=%2260%22>🎮</text></svg>"
+    />
+    <!-- Если хочешь, чтобы работали родные стили из шаблона, оставь эту ссылку.
+         Если у тебя в репозитории нет папки style, замени на встроенные стили ниже -->
+    <link rel="stylesheet" href="./style/style.css" />
+    <style>
+      /* Дублирующие базовые стили, чтобы страница не была голой, даже если папки нет */
+      body { margin:0; padding:0; font-family:'Poppins', sans-serif; background:#0f0c29; background:linear-gradient(to right,#24243e,#302b63,#0f0c29); color:#fff; overflow-x:hidden; }
+      .preloader { position:fixed; inset:0; background:#0f0c29; z-index:9999; display:flex; align-items:center; justify-content:center; }
+      .timeline-container { display:none; }
+      .section-one h1 { font-size:3rem; text-align:center; margin-top:3rem; }
+      .section-one span { color:#feca57; }
+      .section-two, .section-three { text-align:center; font-size:1.5rem; margin:2rem 0; }
+      .hbd-chatbox { background:rgba(255,255,255,0.1); padding:1.5rem; border-radius:15px; margin:1rem; }
+      .profile-picture { width:220px; height:220px; border-radius:50%; object-fit:cover; border:4px solid #feca57; display:block; margin:0 auto; }
+      .music-control { position:fixed; bottom:20px; right:20px; background:#ff6b6b; width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:100; }
+    </style>
+  </head>
+  <body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+      <div class="preloader-content">
+        <h2>Готовим кое-что для Тиами...</h2>
+        <div class="loading-bar">
+          <div class="loading-progress" id="loadingProgress"></div>
+        </div>
+        <p class="loading-text" id="loadingText">Загрузка... 0%</p>
+      </div>
+    </div>
+
+    <!-- Card Overlay -->
+    <div class="card-overlay" id="cardOverlay">
+      <div class="birthday-card" id="birthdayCard">
+        <div class="card-front">
+          <div class="envelope-icon">💌</div>
+          <h1>Для Тиами</h1>
+          <p>Нажми, чтобы открыть сюрприз...</p>
+        </div>
+        <div class="card-back">
+          <h2>С 16-летием! <br />🎉🎉🎉</h2>
+          <p>
+            Йоу, Тиами! Я сделал кое-что для тебя...<br />
+            Надеюсь, зайдёт! 🔥
+          </p>
+          <button class="open-btn" id="openBtn">Погнали! 🎮</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Timeline Container -->
+    <div class="timeline-container" id="timelineContainer">
+      <div class="section-one">
+        <h1>Хай <span>Тиами</span></h1>
+      </div>
+
+      <div class="section-two">
+        <p>Слушай, я тут подумал... 💭</p>
+      </div>
+
+      <div class="section-three">
+        <p>Тебе ведь уже 16!! :D 🎂</p>
+      </div>
+
+      <div class="section-four">
+        <div class="text-box">
+          <p class="hbd-chatbox">
+            С Днём Рождения, бро! 16 лет — это не просто цифра, это твой личный апгрейд. Без инструкции и гарантии. Желаю, чтобы этот год был как хороший плейлист: без повторов, с любимыми треками и неожиданными, но крутыми открытиями. Пусть Yeat и Sematary играют в наушниках, пока ты набираешь фраги, а сардельки в попку — только по праздникам (ну ладно, сегодня можно). Чтобы предки наконец признали: ты не «ещё маленький», а «уже почти взрослый». Ты крутой, и мы это ценим!
+          </p>
+          <p class="fake-btn">Отправить 🔥</p>
+        </div>
+      </div>
+
+      <div class="section-five">
+        <p class="idea-1">Вот это я и хотел сказать.</p>
+        <p class="idea-2">Но потом понял...</p>
+        <p class="idea-3">
+          Нужно сделать что-то<br />
+          <strong>эпичное</strong>
+        </p>
+        <p class="idea-4">Потому что...</p>
+        <p class="idea-5">Ты сам эпичный ✨</p>
+        <p class="idea-6">
+          <span>1</span>
+          <span>6</span>
+        </p>
+      </div>
+
+      <div class="section-six">
+        <div class="hat">
+          <img src="./img/hat.svg" alt="birthday hat" />
+        </div>
+        <!-- ФОТО: замени sia.jpg на photo.jpg, когда загрузишь кота -->
+        <img
+          src="./img/photo.jpg"
+          alt="Тиами"
+          class="profile-picture"
+          id="profilePic"
+        />
+        <div class="wish">
+          <h3 class="wish-hbd">С 16-летием, Тиами!</h3>
+          <h5>
+            Пусть всё будет. Ну, кроме контрольных. 🎮
+          </h5>
+        </div>
+      </div>
+
+      <div class="section-cake">
+        <h2 class="cake-title">Загадай желание! 🌟</h2>
+        <div class="cake-wrapper">
+          <div class="realistic-cake" id="cake">
+            <div class="plate"></div>
+            <div class="layer layer-bottom"></div>
+            <div class="layer layer-middle"></div>
+            <div class="layer layer-top"></div>
+            <div class="icing"></div>
+            <div class="drip drip1"></div>
+            <div class="drip drip2"></div>
+            <div class="drip drip3"></div>
+          </div>
+        </div>
+        <p class="blow-instruction" id="blowInstruction">
+          🌬️ Дунь в микрофон, чтобы задуть свечи! 🌬️
+        </p>
+        <p class="blown-message" id="blownMessage">
+          🎊 Желание улетело к звёздам! 🎊<br />
+          Пусть всё сбудется! ✨
+        </p>
+      </div>
+
+      <!-- Spotify плеер с Yeat - Money So Big (заменил старый audio) -->
+      <div class="section-music" style="text-align:center; padding: 2rem 1rem;">
+        <h2 style="margin-bottom:1rem;">🎵 Трек для настроения: Yeat — Money So Big</h2>
+        <iframe
+          style="border-radius:12px; max-width:500px; width:100%;"
+          src="https://open.spotify.com/embed/track/4W2P5X1qz3RJEQWjo74vL2?utm_source=generator&theme=0"
+          width="100%"
+          height="152"
+          frameBorder="0"
+          allowfullscreen=""
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+        <!-- Если хочешь именно Yeat Money So Big, замени ссылку выше на его Spotify ID -->
+      </div>
+
+      <div class="section-nine">
+        <p style="margin-bottom: 2rem">С Днём Рождения, друг! 🎂🔥</p>
+        <br /><br /><br />
+        <p>Ну как тебе? Залетело? 💕</p>
+        <p id="replay">Нажми, чтобы пережить это снова! 🔄</p>
+        <p class="last-smile">Твой бро! 💖</p>
+      </div>
+    </div>
+
+    <!-- Music Control -->
+    <div class="music-control" id="musicControl">
+      <span id="musicIcon">🔊</span>
+    </div>
+
+    <!-- Hidden Audio (если решишь залить mp3, раскомментируй) -->
+    <!--
+    <audio id="bgMusic" loop="false">
+      <source src="./music/hbd.mpeg" type="audio/mpeg" />
+    </audio>
+    -->
+
+    <!-- GSAP Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js"></script>
+    <script src="./script/index.js"></script>
+  </body>
+</html>
